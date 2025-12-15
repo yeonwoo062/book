@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모바일 비디오</title>
+    <link rel="stylesheet" href="./src/index2.css">
+</head>
+<body>
+
+<div id="image-container">
+        <img 
+            id="imageElement" 
+            src="./src/assets/image1.png" 
+            alt="배경 이미지"
+        >
+
+        <div id="nextButton">
+            NEXT
+        </div>
+    </div>
+
+    <div id="drag-bar-container">
+            <input 
+                type="range" 
+                min="10" 
+                max="30" 
+                value="20" 
+                id="imageSlider"
+            >
+        </div>
+
+    <div id="nextButton">
+            Next page
+    </div>
+
+    <video id="transitionVideo" muted playsinline>
+    <source src="./src/assets/page1.mp4" type="video/mp4">
+</video>
+
+</body>
+<script type="module" src="./src/index2.js"></script>
+</html>

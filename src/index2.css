@@ -1,0 +1,84 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000; /* 영상이 채우지 못한 부분은 검은색으로 표시됩니다. */
+}
+
+#image-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+#imageElement {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    /* 중앙 정렬 */
+    transform: translate(-50%, -50%);
+    
+    /* ✨ 영상 전체를 보여주기 위해 contain 사용 ✨ */
+    object-fit: contain; 
+}
+
+#drag-bar-container {
+    position: absolute;
+    bottom: 0;           /* 화면 하단에 고정 */
+    left: 0;
+    width: 100%;
+    height: 100px;       /* 드래그 영역 확보 */
+    background-color: rgba(0, 0, 0, 0.3); /* 반투명 배경 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+/* 2. 실제 슬라이더 스타일 */
+#imageSlider {
+    width: 80%; /* 모바일 화면의 80% 너비를 사용 */
+    margin: 0;
+    cursor: grab;
+}
+
+#transition-overlay {
+    position: fixed; /* 화면 전체를 덮기 위해 fixed 사용 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    z-index: 100; /* 모든 요소 위에 떠 있도록 매우 높은 z-index 지정 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. 숨김 처리 클래스 (JS에서 이 클래스를 제거하여 영상을 보이게 함) */
+.hidden {
+    display: none !important;
+}
+
+/* 3. 전환 영상 크기 설정 */
+#transitionVideo {
+    width: 100%;
+    height: 100%;
+    /* 화면 비율을 꽉 채우면서 영상 전체가 보이도록 contain 사용 */
+    object-fit: contain; 
+}
+
+/* 4. NEXT 버튼 z-index 수정: 오버레이 아래에 있도록 z-index를 낮춥니다. */
+#nextButton {
+    /* ... (기존 스타일) ... */
+    z-index: 50; /* 기존 10에서 수정 */
+}
